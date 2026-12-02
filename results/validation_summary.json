@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "unit_tests_passed": 15,
+  "metrics_rows": 35,
+  "dense_rows": 280,
+  "sparse_rows": 20,
+  "figures": [
+    {
+      "file": "fig1_3d_orbit_comparison.png",
+      "pixels": [
+        2355,
+        2524
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    {
+      "file": "fig2_real_data_position_error.png",
+      "pixels": [
+        3184,
+        2194
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    {
+      "file": "fig3_energy_conservation.png",
+      "pixels": [
+        3184,
+        2224
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    {
+      "file": "fig4_convergence_loglog.png",
+      "pixels": [
+        3184,
+        1894
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    {
+      "file": "fig5_interpolation_comparison.png",
+      "pixels": [
+        3634,
+        2494
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    }
+  ],
+  "checks": [
+    "CSV schema and finite state vectors",
+    "regular dense and sparse cadences with final endpoint",
+    "compatibility CSV equality",
+    "propagation metrics independently recalculated from histories",
+    "held-out interpolation metrics independently recalculated",
+    "all three convergence order checks",
+    "five 300-dpi PNGs",
+    "three balanced Beamer table frames"
+  ],
+  "limitations": [
+    "Beamer source structure checked; a LaTeX compiler was not run."
+  ],
+  "full_live_run": "PASS; same-day CelesTrak ISS and Molniya TLEs; 60 s / 15 min",
+  "full_offline_run": "PASS; historical authentic TLEs; 30 s / 12 min",
+  "visual_inspection": "All five final figures checked"
+}

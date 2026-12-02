@@ -1,0 +1,48 @@
+% Auto-generated. Use \input{results/presentation_tables.tex} inside a Beamer document.
+% Units: km, seconds, milliseconds. SGP4 is a model reference, not measured ground truth.
+\begin{frame}{ISS propagation against SGP4}
+\centering\scriptsize
+\begin{tabular}{lrrrr}
+\hline
+Method & RMSE (km) & Max (km) & Final (km) & Time (ms) \\
+\hline
+Euler & $1.09\times10^{4}$ & $1.63\times10^{4}$ & 9911.3573 & 11.3393 \\
+Velocity Verlet & 28.9471 & 49.8489 & 49.1213 & 23.2148 \\
+RK4 & 0.1294 & 0.3218 & 0.3159 & 48.7525 \\
+Adaptive RK45 & 0.1323 & 0.3285 & 0.3227 & 104.4366 \\
+Two-body RK4 & 78.3933 & 141.2738 & 124.6275 & 39.7247 \\
+\hline\end{tabular}
+\par\medskip
+Fixed step: 30 s; RK45 relative tolerance: $1.00\times10^{-8}$.
+\par J2 for all methods except Two-body RK4. Timing is one wall-clock run.
+\end{frame}
+
+\begin{frame}{Two-body conservation and observed order}
+\centering\scriptsize
+\begin{tabular}{lrrrr}
+\hline
+Method & Max $|\Delta E/E_0|$ & Max $|\Delta h/h_0|$ & Fitted $p$ & Theory \\
+\hline
+Euler & 0.5850 & 0.5455 & 0.992 & 1 \\
+Velocity Verlet & $1.08\times10^{-6}$ & $3.36\times10^{-15}$ & 2.000 & 2 \\
+RK4 & $7.76\times10^{-8}$ & $3.88\times10^{-8}$ & 4.028 & 4 \\
+\hline\end{tabular}
+\par\medskip Conservation: ten Kepler periods, two-body gravity only.
+\par Order: quarter-orbit analytical Kepler reference, no SciPy.
+\par Fits: Euler/Verlet 1--10 s; RK4 5--40 s.
+\end{frame}
+
+\begin{frame}{Reconstructing sparse orbit observations}
+\centering\scriptsize
+\begin{tabular}{lrr}
+\hline
+Method & Held-out RMSE (km) & Held-out max (km) \\
+\hline
+Local cubic Lagrange & 118.4435 & 270.3074 \\
+Natural cubic spline & 72.5285 & 392.4973 \\
+\hline\end{tabular}
+\par\medskip
+Observation spacing: 15 min; dense spacing: 60 s.
+\par Noiseless SGP4 subsamples; observation nodes are excluded from the principal score.
+\par Natural endpoint curvature is zero; this can increase boundary error.
+\end{frame}
