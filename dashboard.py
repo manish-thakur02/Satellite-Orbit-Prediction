@@ -145,17 +145,71 @@ with conservation_tab:
         st.info("Run a simulation to see conservation plots.")
     else:
         _, j2, data, predictions, _, _, _ = result
-        drift = {name: conservation(states, j2) for name, states in predictions.items()}
-        time = pd.Index(data.times / 60, name="Elapsed time (min)")
+
+        drift = {
+            name: conservation(states, j2)
+            for name, states in predictions.items()
+        }
+
+        time = data.times / 60
+
+        def drift_chart(component):
+            fig = go.Figure()
+
+            for name, values in drift.items():
+                error = values[component]
+
+                fig.add_trace(go.Scatter(
+                    x=time,
+                    y=np.maximum(error, 1e-16),
+                    mode="lines",
+                    name=name,
+                    line=dict(width=2)
+                ))
+
+            
+            fig.update_layout(
+                xaxis_title="Elapsed time (minutes)",
+                yaxis_title="Relative drift (log scale)",
+                yaxis_type="log",
+                legend=dict(
+                    orientation="h",
+                    yanchor="top",
+                    y=-0.28,
+                    xanchor="center",
+                    x=0.5
+                ),
+                margin=dict(l=65, r=20, t=25, b=120),
+                height=480
+)
+
+            fig.update_yaxes(exponentformat="e")
+
+            return fig
+
         left, right = st.columns(2)
+
         with left:
             st.subheader("Specific energy")
-            st.line_chart(pd.DataFrame({name: values[0] for name, values in drift.items()}, index=time),
-                          y_label="Relative drift")
+            st.plotly_chart(
+                drift_chart(0),
+                use_container_width=True
+            )
+
         with right:
-            st.subheader("Axial angular momentum (h_z)" if j2 else "Angular momentum magnitude")
-            st.line_chart(pd.DataFrame({name: values[1] for name, values in drift.items()}, index=time),
-                          y_label="Relative drift")            
+            st.subheader(
+                "Axial angular momentum (h_z)"
+                if j2 else "Angular momentum magnitude"
+            )
+            st.plotly_chart(
+                drift_chart(1),
+                use_container_width=True
+            )
+
+        st.caption(
+            "Logarithmic scale: errors below 1e-16 "
+            "are displayed at 1e-16 for visualization."
+        )            
 with results_tab:
     st.caption("Saved ISS experiments from the original project. These figures are independent of the current settings.")
     for title, filename in (
